@@ -21,6 +21,7 @@ import {
   Upload,
   ClipboardCheck,
   Menu,
+  Sheet,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
@@ -54,6 +55,7 @@ const NAV: { group: string; items: { to: string; label: string; icon: ReactNode 
   {
     group: 'Data',
     items: [
+      { to: '/workbench', label: 'Data Workbench (Excel)', icon: <Sheet size={16} /> },
       { to: '/explorer', label: 'Incident Explorer', icon: <TableProperties size={16} /> },
       { to: '/reports', label: 'Reports & Export', icon: <FileBarChart size={16} /> },
       { to: '/upload', label: 'Excel Upload', icon: <Upload size={16} /> },

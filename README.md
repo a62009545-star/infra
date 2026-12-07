@@ -38,11 +38,34 @@ Without Supabase credentials the app runs fully in the browser and persists data
 | Network Impact | SA vs NSA, impact by circle and domain, technology down, dark fiber, RFMS, down-link trend, NMT locations, AGG-Core, multi-section outages. |
 | RFO & Closure | NOC vs Auto RFO, missing-RFO analysis, closure trend, circle comparison, field coverage. |
 | Advanced Analytics | Concentration (top-3 share, HHI), IQR outliers, repeat node/site/alarm incidents, MoM and same-month YoY. |
+| Data Workbench (Excel) | Spreadsheet grid, calculated columns with Excel formulas, formula sheet (COUNTIFS/SUMIFS/…), pivot tables, export with live formulas. |
 | Incident Explorer | All uploaded columns, search, filters, sorting, pagination, column chooser, detail view, Excel/CSV export of the filtered rows. |
 | Reports | 9 reports (Monthly, Circle, Domain, SA/NSA, Resolution, Reopened, Vendor, RFO, Complete Dataset) in Excel, CSV and PDF. Every report uses the active filters. |
 | Settings & Mapping | Primary date field, date order, duration unit, how Up Time is read, thresholds, duplicate key, status classification, and the column mapping for every field. |
 
 Global filters (date range, year, month, quarter, domain, internal/external, impact, circle, region, site, category, equipment, vendor, status, assigned group, auto/manual, service affecting, technology) apply to every analytics module and report. Most bars, table rows and KPI cards open the underlying incident list.
+
+## Data Workbench (Excel functionality)
+
+Open **Data Workbench (Excel)** in the sidebar to work on the consolidated upload like a spreadsheet. Uploaded values are never modified.
+
+- **Sheet:** a virtualized grid of every row. You get original columns, mapped fields and derived columns (Analysis Date/Month, Resolution Hours, Status Class…).
+  - Sort & filter per column: conditions or a values checklist.
+  - Find, hide/show and resize columns.
+  - Select cells with mouse or keyboard, copy with Ctrl+C. The status bar shows Count / Sum / Average / Min / Max.
+- **Calculated columns:** *Insert calculated column* takes an Excel formula with table references: `[@Column]` is the current row, `[Column]` is the whole column. For example:
+  - `=IF([@Resolution Hours]>4,"Delayed","Within SLA")`
+  - `=COUNTIF([Node Name],[@Node Name])`
+  - `=TEXT([@Actual Incident Time],"yyyy-mm")`
+
+  It shows a live preview with error counts. Columns are saved and can reference each other.
+- **Formulas:** a formula sheet of whole-column formulas, such as `=COUNTIFS([Circle],"Delhi",[Impact (SA/NSA)],"SA")`, `=AVERAGEIF(...)`, `=SUMPRODUCT(...)`, `=MAXIFS(...)` and `=COUNTUNIQUE([Site])`.
+  - Formulas follow the global filters and the Sheet filters.
+  - About 90 functions are supported: logical, math, statistical, *IFS, text, date and lookup. Criteria use Excel syntax (`">24"`, `"<>Closed"`, `"*fiber*"`).
+- **Pivot table:** up to 3 row fields, a column field, and multiple values (Count, Count unique, Sum, Average, Min, Max, Median). Show values as % of grand or row total.
+  - Click a value to drill into its incidents.
+  - View as a table or a chart, save pivots, export.
+- **Export:** values, or **Excel with live formulas**. Calculated columns are written as real Excel formulas (`=IF(ISBLANK(J2),…)`, `=COUNTIF($G$2:$G$3401,G2)`), so they recalculate in Excel. Hub-only functions (COUNTUNIQUE, HOURSBETWEEN, DURATIONHOURS) are exported as values.
 
 ## Data handling and calculation rules
 

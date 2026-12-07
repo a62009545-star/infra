@@ -72,6 +72,35 @@ export interface Incident {
   downLinks: number | null;
 }
 
+export type CellFormat = 'general' | 'number' | 'integer' | 'percent' | 'date' | 'datetime' | 'hours' | 'text';
+
+export interface CalcColumn {
+  id: string;
+  name: string;
+  formula: string;
+  format: CellFormat;
+}
+export interface SavedFormula {
+  id: string;
+  label: string;
+  formula: string;
+  format: CellFormat;
+}
+export type PivotAgg = 'count' | 'distinct' | 'sum' | 'average' | 'min' | 'max';
+export interface PivotConfig {
+  id: string;
+  name: string;
+  rows: string[];
+  column: string | null;
+  values: { column: string; agg: PivotAgg }[];
+  showAs: 'value' | 'pctTotal' | 'pctRow';
+}
+export interface WorkbenchSettings {
+  calcColumns: CalcColumn[];
+  formulas: SavedFormula[];
+  pivots: PivotConfig[];
+}
+
 export interface Settings {
   fieldMap: FieldMap;
   primaryDateField: string; // canonical key or a raw column name (prefixed with "col:")
@@ -85,6 +114,7 @@ export interface Settings {
   dedupStrategy: 'latest' | 'first';
   closedStatuses: string[];
   pendingStatuses: string[];
+  workbench: WorkbenchSettings;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -100,4 +130,16 @@ export const DEFAULT_SETTINGS: Settings = {
   dedupStrategy: 'latest',
   closedStatuses: ['closed', 'resolved', 'cancelled', 'canceled', 'completed'],
   pendingStatuses: ['pending', 'on hold', 'hold', 'waiting'],
+  workbench: {
+    calcColumns: [],
+    formulas: [
+      { id: 'f1', label: 'Total incidents', formula: '=COUNTA([Incident Number])', format: 'integer' },
+      { id: 'f2', label: 'SA incidents', formula: '=COUNTIF([Impact (SA/NSA)],"SA")', format: 'integer' },
+      { id: 'f3', label: 'SA share', formula: '=COUNTIF([Impact (SA/NSA)],"SA")/COUNTA([Impact (SA/NSA)])', format: 'percent' },
+      { id: 'f4', label: 'Average resolution (hrs)', formula: '=AVERAGE([Resolution Hours])', format: 'number' },
+      { id: 'f5', label: 'Resolutions over 24h', formula: '=COUNTIF([Resolution Hours],">24")', format: 'integer' },
+      { id: 'f6', label: 'Distinct sites impacted', formula: '=COUNTUNIQUE([Site])', format: 'integer' },
+    ],
+    pivots: [],
+  },
 };

@@ -21,6 +21,7 @@ import RfoPage from './pages/RfoPage';
 import SettingsPage from './pages/SettingsPage';
 import UploadPage from './pages/UploadPage';
 import VendorPage from './pages/VendorPage';
+import WorkbenchPage from './pages/WorkbenchPage';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -41,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/impact" element={<ImpactPage />} />
                 <Route path="/rfo" element={<RfoPage />} />
                 <Route path="/advanced" element={<AdvancedPage />} />
+                <Route path="/workbench" element={<WorkbenchPage />} />
                 <Route path="/explorer" element={<ExplorerPage />} />
                 <Route path="/reports" element={<ReportsPage />} />
                 <Route path="/upload" element={<UploadPage />} />
