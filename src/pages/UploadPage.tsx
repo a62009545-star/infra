@@ -162,6 +162,19 @@ export default function UploadPage() {
     }
   };
 
+  const onDeleteAll = async () => {
+    const total = uploads.reduce((n, u) => n + u.rowCount, 0);
+    if (!confirm(`Remove ALL ${uploads.length} uploaded file(s) and their ${total.toLocaleString()} records? This cannot be undone.`)) return;
+    setBusyDelete('*');
+    try {
+      for (const u of [...uploads]) await deleteUpload(u);
+    } catch (e) {
+      alert(`Delete failed: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusyDelete(null);
+    }
+  };
+
   const downloadOriginal = async (u: UploadMeta) => {
     const blob = await store.downloadOriginal(u);
     if (!blob) return alert('The original file is not available for this upload.');
@@ -244,6 +257,13 @@ export default function UploadPage() {
 
       <Section title="Upload history" subtitle="Removing a file deletes it and all its records from the master dataset.">
         <Card className="p-4">
+          {uploads.length > 0 && (
+            <div className="mb-3 flex justify-end">
+              <Button size="sm" variant="danger" disabled={busyDelete !== null} onClick={() => void onDeleteAll()}>
+                <Trash2 size={13} /> {busyDelete === '*' ? 'Removing…' : `Remove all uploads (${uploads.length})`}
+              </Button>
+            </div>
+          )}
           <DataTable
             rows={[...uploads].reverse()}
             pageSize={15}
